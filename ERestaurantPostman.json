@@ -1,0 +1,1122 @@
+{
+  "info": {
+    "name": "ERestaurant API – Tenant Aware Tests",
+    "_postman_id": "d6d0a9d5-8b2e-4f4a-9d9f-0b5d5f35a001",
+    "description": "CRUD & negative tests for Materials, Combos (+ ComboMaterials), Orders (+ OrderItems) with tenant isolation.\nHeaders required: X-Accept-Language, X-Tenant-Id.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "port",
+      "value": 7034
+    },
+    {
+      "key": "tenantId",
+      "value": 1
+    },
+    {
+      "key": "lang",
+      "value": "ar"
+    },
+    {
+      "key": "T1_COMBO_CLASSIC_ID",
+      "value": "416EC7AC-BE5B-8926-D7C5-8358AE9E1681"
+    },
+    {
+      "key": "T1_COMBO_BBQ_ID",
+      "value": "0E6E7F41-23F3-8E05-F20C-5362F062E9DB"
+    },
+    {
+      "key": "T1_COMBO_CHICKEN_ID",
+      "value": "7F76DEC4-BA09-2561-5639-064D282FC7CD"
+    },
+    {
+      "key": "T1_COMBO_DOUBLE_CHEESE_ID",
+      "value": "12754A97-D51B-8889-F948-1750ECF94D5C"
+    },
+
+    {
+      "key": "T1_MAT_BRIOCHE_BUN_ID",
+      "value": "E10FE6A6-A387-4A47-E12B-BE81A53B19B1"
+    },
+    {
+      "key": "T1_MAT_SESAME_BUN_ID",
+      "value": "C1F5ACE9-452A-C23A-0004-92023E3CE5CE"
+    },
+    {
+      "key": "T1_MAT_BEEF_PATTY_ID",
+      "value": "238F2777-73E8-DA46-7099-7564DC8F9370"
+    },
+    {
+      "key": "T1_MAT_CHICKEN_FILLET_ID",
+      "value": "23858376-A7D4-0F32-6701-FE9645C7A8F6"
+    },
+    {
+      "key": "T1_MAT_CHEDDAR_SLICE_ID",
+      "value": "FEFA1D74-92A2-E5F1-7AF7-5DF004C6E73A"
+    },
+    {
+      "key": "T1_MAT_SWISS_CHEESE_ID",
+      "value": "C7569FE6-37B7-AF71-2424-112BD2F5B299"
+    },
+    {
+      "key": "T1_MAT_LETTUCE_ID",
+      "value": "C88FEADC-EEB2-BE58-5FBB-684F00E0C8F4"
+    },
+    {
+      "key": "T1_MAT_TOMATO_ID",
+      "value": "1AF9FE7B-7AE6-8665-EAF1-6D388FB8EE72"
+    },
+    {
+      "key": "T1_MAT_ONION_ID",
+      "value": "BA355D1A-FA6A-90F3-D3CF-DBDE681C839D"
+    },
+    {
+      "key": "T1_MAT_PICKLES_ID",
+      "value": "1556C112-5050-1683-1997-A7AA4C1AF717"
+    },
+    {
+      "key": "T1_MAT_FRIES_ID",
+      "value": "13C628DE-04F2-47A1-3B6E-C36E10501E0F"
+    },
+    {
+      "key": "T1_MAT_COLESLAW_ID",
+      "value": "F2B5DEB5-F1B2-DE9A-B562-29C8B3F9B584"
+    },
+    {
+      "key": "T1_MAT_JALAPENOS_ID",
+      "value": "8008525A-2905-C01C-D91D-9ABE1A2CA16A"
+    },
+    {
+      "key": "T1_MAT_MUSHROOMS_ID",
+      "value": "FF344306-81FF-DF1A-4121-D18DFE25B2CD"
+    },
+    {
+      "key": "T1_MAT_BACON_BITS_ID",
+      "value": "714F237B-E822-1E2E-EC09-7B52721D1A0E"
+    },
+
+    {
+      "key": "T1_ADD_BBQ_SAUCE_ID",
+      "value": "0990F98E-5A05-27DB-2D66-48418F559836"
+    },
+    {
+      "key": "T1_ADD_KETCHUP_ID",
+      "value": "B0F6F398-4378-B53E-8D65-11232AD9AA69"
+    },
+    {
+      "key": "T1_ADD_MAYO_ID",
+      "value": "7F4761F1-617D-1B64-3215-9744C2975AA2"
+    },
+    {
+      "key": "T1_ADD_EXTRA_CHEESE_ID",
+      "value": "383F966B-1275-92D5-D63E-850BF939242C"
+    },
+    {
+      "key": "T1_ADD_COLA_CAN_ID",
+      "value": "673FA6B8-A7CD-B730-1A00-565D8A2C4979"
+    },
+
+    {
+      "key": "T1_ORDER_0",
+      "value": "825ABAF3-539A-2CC4-905A-B5E6645E800F"
+    },
+    {
+      "key": "T1_ORDER_1",
+      "value": "A96C1D60-7F59-87C4-F8C8-A05DFC510AB5"
+    },
+    {
+      "key": "T1_ORDER_2",
+      "value": "B8A6A30E-68C3-104F-3298-F32F10B52EC0"
+    },
+
+    {
+      "key": "T2_MAT_PIZZA_DOUGH_ID",
+      "value": "88AE16A5-7B7C-EC9C-A747-EF9668399F8A"
+    },
+    {
+      "key": "T2_COMBO_MARGHERITA_ID",
+      "value": "E98601F3-752A-F086-F4D0-E6CBD09FCD1B"
+    },
+    {
+      "key": "T2_ADD_GARLIC_DIP_ID",
+      "value": "860DE8C8-5474-9E8B-4996-D674578FEC15"
+    },
+
+    {
+      "key": "T3_MAT_PITA_BREAD_ID",
+      "value": "06D8FD70-254D-85BA-6D1F-2BA07310A1C2"
+    }
+  ],
+  "item": [
+    {
+      "name": "Material",
+      "item": [
+        {
+          "name": "GET Materials (paged)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Material?orderBy=CreatedDate&orderByDirection=DESC&pageNumber=1&pageSize=10",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Material" ],
+              "query": [
+                {
+                  "key": "orderBy",
+                  "value": "CreatedDate"
+                },
+                {
+                  "key": "orderByDirection",
+                  "value": "DESC"
+                },
+                {
+                  "key": "pageNumber",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Material by Id (seed: Beef Patty)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Material/{{T1_MAT_BEEF_PATTY_ID}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Material", "{{T1_MAT_BEEF_PATTY_ID}}" ]
+            }
+          }
+        },
+        {
+          "name": "POST Create Material (OK)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Material",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Material" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameEn\": \"Avocado Slices\",\n  \"nameAr\": \"شرائح أفوكادو\",\n  \"unit\": 1,\n  \"pricePerUnit\": 0.020,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/{{tenantId}}/material/avocado-slices\",\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Create Material (ERROR: bad enum)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Material",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Material" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameEn\": \"Broken Unit Example\",\n  \"nameAr\": \"وحدة خاطئة\",\n  \"unit\": \"UnknownUnit\",\n  \"pricePerUnit\": 0.010,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/{{tenantId}}/material/broken-unit-example\",\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Material (OK: Cheddar → new price)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Material/{{T1_MAT_CHEDDAR_SLICE_ID}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Material", "{{T1_MAT_CHEDDAR_SLICE_ID}}" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{T1_MAT_CHEDDAR_SLICE_ID}}\",\n  \"nameEn\": \"Cheddar Slice\",\n  \"nameAr\": \"شريحة شيدر\",\n  \"unit\": 0,\n  \"pricePerUnit\": 0.320,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/{{tenantId}}/material/cheddar-slice\",\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Material (ERROR: negative price)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Material/{{T1_MAT_BRIOCHE_BUN_ID}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Material", "{{T1_MAT_BRIOCHE_BUN_ID}}" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{T1_MAT_BRIOCHE_BUN_ID}}\",\n  \"nameEn\": \"Brioche Bun\",\n  \"nameAr\": \"خبز بريوش\",\n  \"unit\": 0,\n  \"pricePerUnit\": -0.100,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/{{tenantId}}/material/brioche-bun\",\n  \"isActive\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combo",
+      "item": [
+        {
+          "name": "GET Combos (paged)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Combo?orderBy=CreatedDate&orderByDirection=DESC&pageNumber=1&pageSize=10",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Combo" ],
+              "query": [
+                {
+                  "key": "orderBy",
+                  "value": "CreatedDate"
+                },
+                {
+                  "key": "orderByDirection",
+                  "value": "DESC"
+                },
+                {
+                  "key": "pageNumber",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Combo by Id (seed: Classic Burger Meal)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Combo/{{T1_COMBO_CLASSIC_ID}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Combo", "{{T1_COMBO_CLASSIC_ID}}" ]
+            }
+          }
+        },
+        {
+          "name": "POST Create Combo (OK)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Combo",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Combo" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameEn\": \"Spicy Burger Meal\",\n  \"nameAr\": \"وجبة برجر حارة\",\n  \"price\": 5.900,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/{{tenantId}}/combo/spicy-burger-meal\",\n  \"isActive\": true,\n  \"material\": [\n    { \"materialId\": \"{{T1_MAT_BRIOCHE_BUN_ID}}\",   \"quantity\": 1 },\n    { \"materialId\": \"{{T1_MAT_BEEF_PATTY_ID}}\",    \"quantity\": 1 },\n    { \"materialId\": \"{{T1_MAT_CHEDDAR_SLICE_ID}}\", \"quantity\": 1 },\n    { \"materialId\": \"{{T1_MAT_JALAPENOS_ID}}\",     \"quantity\": 20 },\n    { \"materialId\": \"{{T1_MAT_LETTUCE_ID}}\",       \"quantity\": 25 },\n    { \"materialId\": \"{{T1_MAT_TOMATO_ID}}\",        \"quantity\": 30 },\n    { \"materialId\": \"{{T1_MAT_FRIES_ID}}\",         \"quantity\": 120 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Create Combo (ERROR: materialId from different tenant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Combo",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Combo" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameEn\": \"Cross-Tenant Test\",\n  \"nameAr\": \"اختبار عبر المستأجر\",\n  \"price\": 4.500,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/1/combo/cross-tenant-test\",\n  \"isActive\": true,\n  \"material\": [\n    { \"materialId\": \"{{T2_MAT_PIZZA_DOUGH_ID}}\", \"quantity\": 1 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Combo Materials",
+          "item": [
+            {
+              "name": "POST Add Material to Combo (OK)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Combo/{{T1_COMBO_CLASSIC_ID}}/Material/{{T1_MAT_MUSHROOMS_ID}}?quantity=15",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Combo", "{{T1_COMBO_CLASSIC_ID}}", "Material", "{{T1_MAT_MUSHROOMS_ID}}" ],
+                  "query": [
+                    {
+                      "key": "quantity",
+                      "value": "15"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST Add Material to Combo (ERROR: different tenant material)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Combo/{{T1_COMBO_CLASSIC_ID}}/Material/{{T2_MAT_PIZZA_DOUGH_ID}}?quantity=1",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Combo", "{{T1_COMBO_CLASSIC_ID}}", "Material", "{{T2_MAT_PIZZA_DOUGH_ID}}" ],
+                  "query": [
+                    {
+                      "key": "quantity",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PUT Update Material Quantity (ERROR: non-positive)",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Combo/{{T1_COMBO_CLASSIC_ID}}/Material/{{T1_MAT_MUSHROOMS_ID}}?quantity=0",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Combo", "{{T1_COMBO_CLASSIC_ID}}", "Material", "{{T1_MAT_MUSHROOMS_ID}}" ],
+                  "query": [
+                    {
+                      "key": "quantity",
+                      "value": "0"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "DELETE Remove Material from Combo (OK)",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Combo/{{T1_COMBO_CLASSIC_ID}}/Material/{{T1_MAT_MUSHROOMS_ID}}",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Combo", "{{T1_COMBO_CLASSIC_ID}}", "Material", "{{T1_MAT_MUSHROOMS_ID}}" ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "item": [
+        {
+          "name": "GET Orders (paged)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order?orderBy=OrderDate&orderByDirection=DESC&pageNumber=1&pageSize=10",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order" ],
+              "query": [
+                {
+                  "key": "orderBy",
+                  "value": "OrderDate"
+                },
+                {
+                  "key": "orderByDirection",
+                  "value": "DESC"
+                },
+                {
+                  "key": "pageNumber",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Order by Id (seed: order 0)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_0}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order", "{{T1_ORDER_0}}" ]
+            }
+          }
+        },
+        {
+          "name": "POST Create Order (OK)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Yousef Q.\",\n  \"customerPhone\": \"0790000010\",\n  \"orderItem\": [\n    { \"comboId\": \"{{T1_COMBO_CLASSIC_ID}}\", \"quantity\": 1 },\n    { \"materialId\": \"{{T1_MAT_FRIES_ID}}\", \"quantity\": 150 },\n    { \"additionalMaterialId\": \"{{T1_ADD_KETCHUP_ID}}\", \"quantity\": 2 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Create Order (ERROR: combo from different tenant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Cross Combo\",\n  \"customerPhone\": \"0790000011\",\n  \"orderItem\": [\n    { \"comboId\": \"{{T2_COMBO_MARGHERITA_ID}}\", \"quantity\": 1 },\n    { \"materialId\": \"{{T1_MAT_FRIES_ID}}\", \"quantity\": 120 },\n    { \"additionalMaterialId\": \"{{T1_ADD_KETCHUP_ID}}\", \"quantity\": 1 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Create Order (ERROR: material from different tenant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Cross Material\",\n  \"customerPhone\": \"0790000012\",\n  \"orderItem\": [\n    { \"comboId\": \"{{T1_COMBO_CLASSIC_ID}}\", \"quantity\": 1 },\n    { \"materialId\": \"{{T2_MAT_PIZZA_DOUGH_ID}}\", \"quantity\": 1 },\n    { \"additionalMaterialId\": \"{{T1_ADD_KETCHUP_ID}}\", \"quantity\": 1 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Create Order (ERROR: additionalMaterial from different tenant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Cross Additional\",\n  \"customerPhone\": \"0790000013\",\n  \"orderItem\": [\n    { \"comboId\": \"{{T1_COMBO_CLASSIC_ID}}\", \"quantity\": 1 },\n    { \"materialId\": \"{{T1_MAT_FRIES_ID}}\", \"quantity\": 120 },\n    { \"additionalMaterialId\": \"{{T2_ADD_GARLIC_DIP_ID}}\", \"quantity\": 1 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Order (ERROR: negative quantity)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_1}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order", "{{T1_ORDER_1}}" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{T1_ORDER_1}}\",\n  \"customerName\": \"Sara Hussein\",\n  \"customerPhone\": \"0790000002\",\n  \"orderItem\": [\n    { \"materialId\": \"{{T1_MAT_FRIES_ID}}\", \"quantity\": -5 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Order (empty items – expect validation if enforced)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_2}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "Order", "{{T1_ORDER_2}}" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{T1_ORDER_2}}\",\n  \"customerName\": \"Omar Nasser\",\n  \"customerPhone\": \"0790000003\",\n  \"orderItem\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Order Items",
+          "item": [
+            {
+              "name": "POST Add Material to Order (OK)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_0}}/Item/Material/{{T1_MAT_BACON_BITS_ID}}?quantity=10",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Order", "{{T1_ORDER_0}}", "Item", "Material", "{{T1_MAT_BACON_BITS_ID}}" ],
+                  "query": [
+                    {
+                      "key": "quantity",
+                      "value": "10"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST Add Material to Order (ERROR: different tenant)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_0}}/Item/Material/{{T3_MAT_PITA_BREAD_ID}}?quantity=1",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Order", "{{T1_ORDER_0}}", "Item", "Material", "{{T3_MAT_PITA_BREAD_ID}}" ],
+                  "query": [
+                    {
+                      "key": "quantity",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST Add Combo to Order (ERROR: different tenant)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_0}}/Item/Combo/{{T2_COMBO_MARGHERITA_ID}}?quantity=1",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Order", "{{T1_ORDER_0}}", "Item", "Combo", "{{T2_COMBO_MARGHERITA_ID}}" ],
+                  "query": [
+                    {
+                      "key": "quantity",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST Add Additional to Order (ERROR: different tenant)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_0}}/Item/Additional/{{T2_ADD_GARLIC_DIP_ID}}?quantity=1",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Order", "{{T1_ORDER_0}}", "Item", "Additional", "{{T2_ADD_GARLIC_DIP_ID}}" ],
+                  "query": [
+                    {
+                      "key": "quantity",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "DELETE Remove Item by Reference (OK: remove Fries by MaterialId)",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-Accept-Language",
+                    "value": "{{lang}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "1"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/API/Order/{{T1_ORDER_0}}/Item/OrderItem/{{T1_MAT_FRIES_ID}}",
+                  "protocol": "https",
+                  "host": [ "localhost" ],
+                  "port": "{{port}}",
+                  "path": [ "API", "Order", "{{T1_ORDER_0}}", "Item", "OrderItem", "{{T1_MAT_FRIES_ID}}" ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AdditionalMaterial",
+      "item": [
+        {
+          "name": "GET Additional Materials (paged)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/AdditionalMaterial?orderBy=Name&orderByDirection=ASC&pageNumber=1&pageSize=10",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "AdditionalMaterial" ],
+              "query": [
+                {
+                  "key": "orderBy",
+                  "value": "Name"
+                },
+                {
+                  "key": "orderByDirection",
+                  "value": "ASC"
+                },
+                {
+                  "key": "pageNumber",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET AdditionalMaterial by Id (seed: Ketchup Sachet)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/AdditionalMaterial/{{T1_ADD_KETCHUP_ID}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "AdditionalMaterial", "{{T1_ADD_KETCHUP_ID}}" ]
+            }
+          }
+        },
+        {
+          "name": "POST Create AdditionalMaterial (OK)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/AdditionalMaterial",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "AdditionalMaterial" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameEn\": \"Spicy Mayo Cup\",\n  \"nameAr\": \"كوب مايونيز حار\",\n  \"unit\": 1,\n  \"pricePerUnit\": 0.008,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/{{tenantId}}/additional-material/spicy-mayo-cup\",\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update AdditionalMaterial (ERROR: negative price)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Accept-Language",
+                "value": "{{lang}}"
+              },
+              {
+                "key": "X-Tenant-Id",
+                "value": "{{tenantId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/API/AdditionalMaterial/{{T1_ADD_BBQ_SAUCE_ID}}",
+              "protocol": "https",
+              "host": [ "localhost" ],
+              "port": "{{port}}",
+              "path": [ "API", "AdditionalMaterial", "{{T1_ADD_BBQ_SAUCE_ID}}" ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{T1_ADD_BBQ_SAUCE_ID}}\",\n  \"nameEn\": \"BBQ Sauce Cup\",\n  \"nameAr\": \"كوب باربكيو\",\n  \"unit\": 1,\n  \"pricePerUnit\": -0.005,\n  \"tax\": 0.160,\n  \"imageUrl\": \"https://www.ERestaurant.com/{{tenantId}}/additional-material/bbq-sauce-cup\",\n  \"isActive\": true\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
